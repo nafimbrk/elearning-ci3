@@ -1,0 +1,108 @@
+
+:root {
+    /* Font */
+    --primary_font: "Open Sans", sans-serif;
+    --secondary_font: 'Inter', sans-serif;
+    /* Color */
+    --primary_color: #1E2D58;
+    --secondary_color: #FBFCFF;
+    --accent_color: #37474F;
+    --default_color: #FFFFFF;
+}
+
+/* FAQ Section Start */
+.d2c_faq_wrapper {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 0px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top left;
+}
+h2 {
+    color: var(--primary_color);
+    font-family: var(--primary_font);
+    text-transform: capitalize;
+    font-size: 48px;
+    font-weight: 600;
+    margin-bottom: 50px;
+    text-align: center;
+}
+.accordion-item {
+    background-color: var(--secondary_color);
+    margin-bottom: 20px;
+    border: 0px;
+    border-radius: 16px !important;
+    box-shadow: 2px 0px 24px rgba(0, 0, 0, 0.07);
+}
+.accordion-button:not(.collapsed) {
+    background-color: var(--secondary_color);
+    box-shadow: none;
+    border-radius: 16px 16px 0px 0px !important;
+    color: var(--primary_color);
+}
+.accordion-button:focus {
+    box-shadow: none;
+    color: var(--primary_color);
+}
+.accordion-button {
+    color: var(--primary_color);
+    font-family: var(--secondary_font);
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: capitalize;
+    background-color: var(--secondary_color);
+    border-radius: 8px !important;
+    position: relative;
+}
+.accordion-button:not(.collapsed):focus {
+    color: var(--primary_color);
+}
+.accordion-body {
+    color: var(--accent_color);
+    font-family: var(--secondary_font);
+    font-size: 16px;
+    font-weight: 400;
+    background-color: var(--secondary_color);
+    border-radius: 0px 0px 16px 16px;
+    padding: 4px 70px 20px 20px;
+}
+.accordion-button:after {
+    display: none;
+}
+.accordion-button i {
+    width: 28px;
+    height: 28px;
+    background: var(--primary_color);
+    color: var(--secondary_color);
+    font-size: 17px;
+    border-radius: 100px;
+    position: absolute;
+    right: 30px;
+    background-image: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.4s all ease;
+}
+.accordion-button:not(.collapsed) i {
+    transform: rotate(90deg);
+    background-image: none;
+    color: var(--secondary_color);
+    transition: 0.4s all ease;
+}
+/* FAQ Section End */
+
+
+
+
+/* 
+    Template Name: {{10+ Bootstrap FAQ Section for Your Website - Free Download}}
+    Template URL: {{https://designtocodes.com/product/10-bootstrap-faq-section-v3}}
+    Description: {{The best FAQ section kit template for your next website! Make your own customizable FAQ  section and give your visitors the right FAQs.}}
+    Author: DesignToCodes
+    Author URL: https://www.designtocodes.com
+    Text Domain: {{FAQ Section UI Kits}}
+ */
