@@ -17,27 +17,31 @@ class Dosen extends MY_Controller {
 		$this->load->model('Tugas_mahasiswa_model');
 	}
 	public function index(){
-		$dosen = $this->User_model->get_dosen_by_id($this->user['user_id']);
-		$kelas = $this->Kelas_model->get_by_dosen_id($dosen['dosen_id']);
-		$materi = [];
-		$tugas = [];
-		$mahasiswa = [];
-		foreach($kelas as $item){
-			$materi = array_merge($materi,$this->Materi_model->get_all($item['id']));
-			$tugas = array_merge($tugas,$this->Tugas_model->get_all($item['id']));
-			$mahasiswa = array_merge($mahasiswa,$this->Kelas_mahasiswa_model->get_all($item['id']));
-		}
-		$this->load->view('boots-admin',[
-			'pages'=>'dosen/dashboard',
-			'active'=>'dashboard',
-			'nav_'=>'dosen','settings'=>$this->Settings_model->get_by_id(1),
-			'pages_data' => [
-				'mahasiswa'=>count($mahasiswa),
-				'materi'=>count($materi),
-				'tugas'=>count($tugas),
-			]
-		]);
-	}
+    $dosen = $this->User_model->get_dosen_by_id($this->user['user_id']);
+    $kelas = $this->Kelas_model->get_by_dosen_id($dosen['dosen_id']);
+    $materi = [];
+    $tugas = [];
+    $mahasiswa = [];
+    
+    foreach($kelas as $item){
+        $materi = array_merge($materi,$this->Materi_model->get_all($item['id']));
+        $tugas = array_merge($tugas,$this->Tugas_model->get_all($item['id']));
+        $mahasiswa = array_merge($mahasiswa,$this->Kelas_mahasiswa_model->get_all($item['id']));
+    }
+    
+    $this->load->view('boots-admin',[
+        'pages'=>'dosen/dashboard',
+        'active'=>'dashboard',
+        'nav_'=>'dosen',
+        'settings'=>$this->Settings_model->get_by_id(1),
+        'pages_data' => [
+            'kelas'=>count($kelas),        // Tambahan: Total kelas yang diampu
+            'mahasiswa'=>count($mahasiswa),
+            'materi'=>count($materi),
+            'tugas'=>count($tugas),
+        ]
+    ]);
+}
 	public function mahasiswa(){
 		if ($this->uri->segment(3)) {
 			show_404();

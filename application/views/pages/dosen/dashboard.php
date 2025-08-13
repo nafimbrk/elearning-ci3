@@ -68,6 +68,19 @@
                     </div>
                 </a>
             </div>
+            <div class="col-12 col-sm-6 col-md-3 mb-4">
+                <a href="dosen/tugas" class="text-decoration-none">
+                    <div class="info-box">
+                        <span class="info-box-icon shadow-sm" style="background: linear-gradient(90deg, #4c8479, #2b5f56); color:white;">
+                            <i class="bi bi-list-check"></i>
+                        </span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Total Kelas</span>
+                            <span class="info-box-number"><?= number_format($kelas) ?></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
 
         </div>
     </div>
